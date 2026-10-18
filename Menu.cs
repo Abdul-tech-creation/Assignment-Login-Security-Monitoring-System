@@ -1,4 +1,4 @@
-﻿using System;
+﻿ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -11,7 +11,42 @@ namespace Assignment_Login_Security_Monitoring_System
         public string menuline1 = "=========================";
         public string menuline2 = "       Main Menu         ";
         public string menuline3 = "=========================";
-        
+       public void userInput()
+        {
+            Console.WriteLine("Enter your choice (1-6):");
+            string userChoice = Console.ReadLine();
+            switch (userChoice)
+            {
+                case "1":
+                    LoadLoginData loadLoginData = new LoadLoginData();
+                    loadLoginData.loadLoginData();
+                    break;
+              /*  case "2":
+                    AnalyseLoginActivity analyseLoginActivity = new AnalyseLoginActivity();
+                    analyseLoginActivity.AnalyseData();
+                    break;
+                case "3":
+                    SearchLoginAttempts searchLoginAttempts = new SearchLoginAttempts();
+                    searchLoginAttempts.SearchData();
+                    break;
+                case "4":
+                    SortData sortData = new SortData();
+                    sortData.SortingData();
+                    break;
+                case "5":
+                    ViewSecurityReports viewSecurityReports = new ViewSecurityReports();
+                    viewSecurityReports.ViewReports();
+                    break; */
+                case "6":
+                    Console.WriteLine("Exiting the program...");
+                    Environment.Exit(0);
+                    break;
+                default:
+                    Console.WriteLine("Invalid choice. Please try again.");
+                    break;
+            }
+        }
+
         public void DisplayPartOfMenu()
         {
             Console.WriteLine(menuline1);

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.IO;
 
 namespace Assignment_Login_Security_Monitoring_System
 {
@@ -11,17 +12,22 @@ namespace Assignment_Login_Security_Monitoring_System
         static void Main(string[] args)
         {
             Menu menu = new Menu();
-            menu.DisplayPartOfMenu();
-            menu.DisplayFullMenu();
+
+            while (true)
+            {
+                Console.Clear();
+                menu.DisplayPartOfMenu();
+                menu.DisplayFullMenu();
+                menu.userInput();
+
+
+
+            }
 
 
         }
-
     }
-
-        
-    }
-    
+}    
 
 
 
