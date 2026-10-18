@@ -12,14 +12,14 @@ namespace Assignment_Login_Security_Monitoring_System
         public string menuline2 = "       Main Menu         ";
         public string menuline3 = "=========================";
         
-        public bool DisplayPartOfMenu()
+        public void DisplayPartOfMenu()
         {
             Console.WriteLine(menuline1);
             Console.WriteLine(menuline2);
             Console.WriteLine(menuline3);
-            return true;
         }
-        public bool DisplayFullMenu()
+        
+        public void DisplayFullMenu()
         {
             Console.WriteLine("\n");
             Console.WriteLine("Choose one of the options:");
@@ -31,8 +31,8 @@ namespace Assignment_Login_Security_Monitoring_System
             Console.WriteLine("5. View Security Reports");
             Console.WriteLine("6. Exit");
             Console.WriteLine("\n");
-            return true;
         }
+
     }
 
 }
