@@ -10,6 +10,48 @@ namespace Assignment_Login_Security_Monitoring_System
     {
         static void Main(string[] args)
         {
+            Menu menu = new Menu();
+            menu.DisplayPartOfMenu();
+            menu.DisplayFullMenu();
+
+            switch (Console.ReadLine())
+            {
+                case "1":
+                    Console.WriteLine("You selected option 1: Load Login Data");
+                    
+                    break;
+                case "2":
+                    Console.WriteLine("You selected option 2: Analyse Login activity");
+                    
+                    break;
+                case "3":
+                    Console.WriteLine("You selected option 3: Search Login Attempts");
+                    
+                    break;
+                case "4":
+                    Console.WriteLine("You selected option 4: Sort data");
+                    
+                    break;
+                case "5":
+                    Console.WriteLine("You selected option 5: View Security Reports");
+                    
+                    break;
+                case "6":
+                    Console.WriteLine("Exiting the program...");
+                    Environment.Exit(0);
+                    break;
+                default:
+                    Console.WriteLine("Invalid option. Please try again.");
+                    break;
+            }
+
         }
+
     }
-}
+
+        
+    }
+    
+
+
+
