@@ -12,27 +12,63 @@ namespace Assignment_Login_Security_Monitoring_System
     internal class LoadLoginData
     {
         public string filePath { get; set; }
-        public string loadLoginData()
+        public string LoadingLoginData()
+        
         {
             try
             {
-                Console.WriteLine("Enter the file path for the login data: ");
+                
+                Console.WriteLine("Enter the file path for the login data (i.e. D:\\Documents\\Assignment\\loginData.txt ): ");
+                Console.WriteLine();
                 filePath = Console.ReadLine();
+                Console.WriteLine();
                 string loginData = File.ReadAllText(filePath);
-            }
+            
 
             Console.WriteLine(loginData);
-            Console.WriteLine("Is this the correct login data? (y/n)");
+                Console.WriteLine();
+                Console.WriteLine("Is this the correct login data? (y/n)");
             if (Console.ReadLine() == "y")
             {
-                Console.WriteLine("Login data confirmed.");
-                Console.WriteLine(loginData);
-            }
-            else if (Console.ReadLine() == "n")
+                    Console.Clear();
+                    Console.WriteLine("Login data confirmed.");
+                    Console.WriteLine();
+                    Menu menu = new Menu();
+                    menu.DisplayPartOfMenu();
+                    menu.DisplayFullMenu();
+                    menu.userInput();
+                    
+                }
+            else 
             {
                 Console.WriteLine("Login data invalid. Check the file path and try again.");
             }
-            return null;
+
+            return LoadingLoginData();
+            }
+            catch (FileNotFoundException)
+            {
+                Console.Clear();
+                Console.WriteLine("Exception detected, File not found.");
+                Console.WriteLine("Check the file path and try again.");
+                Console.WriteLine();
+                Menu menu = new Menu();
+                menu.DisplayFullMenu();
+                menu.userInput();
+                return null;
+
+            }
+            catch (FormatException)
+            {
+                Console.Clear();
+                Console.WriteLine("Exception detected, wrong format type");
+                Console.WriteLine();
+                Menu menu = new Menu();
+                menu.DisplayFullMenu();
+                menu.userInput();
+                return null;
+
+            }
 
         }
     }
