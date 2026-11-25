@@ -31,7 +31,7 @@ namespace Assignment_Login_Security_Monitoring_System
             if (Console.ReadLine() == "y")
             {
                     Console.Clear();
-                    Console.WriteLine("Login data confirmed.");
+                    Logger.GetInstance().Log("Login data confirmed.");
                     Console.WriteLine();
                     Menu menu = new Menu();
                     menu.DisplayPartOfMenu();
@@ -41,7 +41,7 @@ namespace Assignment_Login_Security_Monitoring_System
                 }
             else 
             {
-                Console.WriteLine("Login data invalid. Check the file path and try again.");
+                    Logger.GetInstance().Log("Login data invalid. Check the file path and try again.");
             }
 
             return LoadingLoginData();
@@ -49,7 +49,7 @@ namespace Assignment_Login_Security_Monitoring_System
             catch (FileNotFoundException)
             {
                 Console.Clear();
-                Console.WriteLine("Exception detected, File not found.");
+                Logger.GetInstance().Log("Exception detected, File not found.");
                 Console.WriteLine("Check the file path and try again.");
                 Console.WriteLine();
                 Menu menu = new Menu();
@@ -61,7 +61,7 @@ namespace Assignment_Login_Security_Monitoring_System
             catch (FormatException)
             {
                 Console.Clear();
-                Console.WriteLine("Exception detected, wrong format type");
+                Logger.GetInstance().Log("Exception detected, wrong format type");
                 Console.WriteLine();
                 Menu menu = new Menu();
                 menu.DisplayFullMenu();
