@@ -45,6 +45,7 @@
   <ItemGroup>
     <Compile Include="AnalyseLoginActivity.cs" />
     <Compile Include="LoadLoginData.cs" />
+    <Compile Include="Logger.cs" />
     <Compile Include="Menu.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
