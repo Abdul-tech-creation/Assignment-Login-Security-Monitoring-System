@@ -4,15 +4,17 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.IO;
+using System.Text.Json;
 using System.Security.Cryptography.X509Certificates;
 using System.Runtime.InteropServices;
+using System.Runtime.ExceptionServices;
 
 namespace Assignment_Login_Security_Monitoring_System
 {
     internal class LoadLoginData
     {
         public string filePath { get; set; }
-        public string LoadingLoginData()
+        public List<LoginAttempts> LoadingLoginData()
         
         {
             try
@@ -22,10 +24,13 @@ namespace Assignment_Login_Security_Monitoring_System
                 Console.WriteLine();
                 filePath = Console.ReadLine();
                 Console.WriteLine();
-                string loginData = File.ReadAllText(filePath);
-            
+                List<LoginAttempts> parsedData = JsonSerializer.Deserialize<List<LoginAttempts>>(File.ReadAllText(filePath));
 
-            Console.WriteLine(loginData);
+
+                foreach (var item in parsedData)
+                {
+                    Console.WriteLine(item.GetDetails());
+                }
                 Console.WriteLine();
                 Console.WriteLine("Is this the correct login data? (y/n)");
             if (Console.ReadLine() == "y")
@@ -33,18 +38,15 @@ namespace Assignment_Login_Security_Monitoring_System
                     Console.Clear();
                     Logger.GetInstance().Log("Login data confirmed.");
                     Console.WriteLine();
-                    Menu menu = new Menu();
-                    menu.DisplayPartOfMenu();
-                    menu.DisplayFullMenu();
-                    menu.userInput();
-                    
+                    return parsedData;
+
                 }
             else 
             {
                     Logger.GetInstance().Log("Login data invalid. Check the file path and try again.");
             }
 
-            return LoadingLoginData();
+            return new List<LoginAttempts>();
             }
             catch (FileNotFoundException)
             {

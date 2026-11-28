@@ -21,7 +21,7 @@ namespace Assignment_Login_Security_Monitoring_System
                 {
                     case "1":
                         LoadLoginData loadLoginData = new LoadLoginData();
-                        loadLoginData.LoadingLoginData();
+                        loginAttempts = loadLoginData.LoadingLoginData();
                         break;
                    /* case "2":
                           AnalyseLoginActivity analyseLoginActivity = new AnalyseLoginActivity();
