@@ -11,7 +11,8 @@ namespace Assignment_Login_Security_Monitoring_System
         public string menuline1 = "=========================";
         public string menuline2 = "       Main Menu         ";
         public string menuline3 = "=========================";
-       public void userInput()
+        private List<LoginAttempts> loginAttempts = new List<LoginAttempts>();
+        public void userInput()
         {
             Console.WriteLine("Enter your choice (1-6):");
             string userChoice = Console.ReadLine();
@@ -22,15 +23,15 @@ namespace Assignment_Login_Security_Monitoring_System
                         LoadLoginData loadLoginData = new LoadLoginData();
                         loadLoginData.LoadingLoginData();
                         break;
-                    /*  case "2":
+                   /* case "2":
                           AnalyseLoginActivity analyseLoginActivity = new AnalyseLoginActivity();
                           analyseLoginActivity.AnalyseData();
-                          break;
+                          break;*/
                       case "3":
-                          SearchLoginAttempts searchLoginAttempts = new SearchLoginAttempts();
-                          searchLoginAttempts.SearchData();
+                        SearchLoginIPaddressUsername searchLoginIPaddressUsername = new SearchLoginIPaddressUsername();
+                          searchLoginIPaddressUsername.ExecuteSearch(loginAttempts);
                           break;
-                      case "4":
+                     /* case "4":
                           SortData sortData = new SortData();
                           sortData.SortingData();
                           break;

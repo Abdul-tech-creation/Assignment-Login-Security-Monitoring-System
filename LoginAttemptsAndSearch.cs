@@ -1,7 +1,9 @@
 ﻿using System;
 using System.CodeDom.Compiler;
 using System.Collections.Generic;
+using System.Diagnostics.Eventing.Reader;
 using System.Linq;
+using System.Net;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -27,22 +29,54 @@ namespace Assignment_Login_Security_Monitoring_System
             return ($"Date: {Date}, Time: {Time}, IP Address: {IPAddress},Username: {Username}, Status: {Status}");
         }
     }
-    public class SearchLoginAttempts
+    public class SearchLoginIPaddressUsername
     {
-        public List<LoginAttempts> SearchByUsername(IEnumerable<LoginAttempts> loginAttempts, string username)
+        public List<LoginAttempts> SearchByUsername(IEnumerable<LoginAttempts> loginAttempts, string username, string ipAddress)
 
         {
 
             List<LoginAttempts> results = new List<LoginAttempts>();
             foreach (var attempt in loginAttempts)
             {
-                if (attempt.Username == username)
-
+                if (attempt.Username == username || attempt.IPAddress == ipAddress)
                 {
                     results.Add(attempt);
                 }
             }
+
+            if (results.Count > 0)
+            {
+                Logger.GetInstance().Log($"Search Results for username: {username} or IP address: {ipAddress} found {results.Count} matching records.");
+            }
+            else
+            {
+                Logger.GetInstance().Log($"Search Results for username: {username} or IP address: {ipAddress} found no matching records.");
+            }
+
             return results;
+        }
+
+        public void ExecuteSearch(IEnumerable<LoginAttempts> loginAttempts)
+        {
+            Console.WriteLine("Enter Username");
+            string username = Console.ReadLine();
+            Console.WriteLine("Enter IP Address");
+            string ipAddress = Console.ReadLine();
+
+
+            List<LoginAttempts> results = SearchByUsername(loginAttempts, username, ipAddress);
+            if (results.Count > 0)
+            {
+                foreach (var attempt in results)
+                {
+                    Console.WriteLine(attempt.GetDetails());
+                }
+            }
+            else
+            {
+                Console.WriteLine("No matching records found.");
+            }
+            
         }
     }
 }
