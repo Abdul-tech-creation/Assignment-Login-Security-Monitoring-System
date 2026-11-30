@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -8,23 +9,23 @@ namespace Assignment_Login_Security_Monitoring_System
 {
     internal class SortData
     {
-        public string SortByUsername()
+        public List<LoginAttempts> SortByUsername(List<LoginAttempts> loginAttempts)
         {
-            List<LoginAttempts> sorted = new List<LoginAttempts>(LoginAttempts);
-            int[] arr = { };
-            for (int i = 0; i < arr.Length - 1; i++) 
-            { 
-                for (int j = 0; j < arr.Length - i - 1; j++)
+            List<LoginAttempts> sorted = new List<LoginAttempts>(loginAttempts);
+            for (int i = 0; i < sorted.Count - 1; i++)
+            {
+                for (int j = 0; j < sorted.Count - i - 1; j++)
                 {
-                    if (arr[j] > arr[j+1])
+                    if (sorted[j].CompareTo(sorted[j + 1]) > 0)
                     {
-                        int temp = arr[j];
-                        arr[j] = arr[j + 1];
-                        arr[j + 1] = temp;
-                        
+                        LoginAttempts temp = sorted[j + 1];
+                        sorted[j + 1] = sorted[j];
+                        sorted[j] = temp;
                     }
                 }
-
+            }
+            Logger.GetInstance().Log("Sorted by username");
+            return sorted;
         }
         public string ExecuteSortByUsername()
         {
