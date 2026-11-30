@@ -27,7 +27,20 @@ namespace Assignment_Login_Security_Monitoring_System
             Logger.GetInstance().Log("Sorted by username");
             return sorted;
         }
-        public string ExecuteSortByUsername()
+        public void ExecuteSortByUsername(List<LoginAttempts> loginAttempts)
         {
+            List<LoginAttempts> sorted = SortByUsername(loginAttempts);
+            if (sorted.Count > 0)
+            {
+                foreach (var attempt in sorted)
+                {
+                    Console.WriteLine(attempt.GetDetails());
+                }
+            }
+            else
+            {
+                Console.WriteLine("No login data available.");
+            }
+        }
     }
 }
