@@ -27,15 +27,15 @@ namespace Assignment_Login_Security_Monitoring_System
                           AnalyseLoginActivity analyseLoginActivity = new AnalyseLoginActivity();
                           analyseLoginActivity.AnalyseData();
                           break;*/
-                      case "3":
+                    case "3":
                         SearchLoginIPaddressUsername searchLoginIPaddressUsername = new SearchLoginIPaddressUsername();
                           searchLoginIPaddressUsername.ExecuteSearch(loginAttempts);
                           break;
-                     /* case "4":
+                    case "4":
                           SortData sortData = new SortData();
-                          sortData.SortingData();
+                          sortData.ExecuteSortByUsername(loginAttempts);
                           break;
-                      case "5":
+                    case "5":
                           ViewSecurityReports viewSecurityReports = new ViewSecurityReports();
                           viewSecurityReports.ViewReports();
                           break; */
