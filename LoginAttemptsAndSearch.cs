@@ -20,13 +20,18 @@ namespace Assignment_Login_Security_Monitoring_System
         }
 
     }
-    public class LoginAttempts : SecurityLog
+    public class LoginAttempts : SecurityLog, IComparable<LoginAttempts>
     {
+        
         public string Username { get; set; }
         public bool Status { get; set; }
         public override string GetDetails()
         {
             return ($"Date: {Date}, Time: {Time}, IP Address: {IPAddress},Username: {Username}, Status: {Status}");
+        }
+        public int CompareTo(LoginAttempts other)
+        {
+            return string.Compare(this.Username, other.Username, StringComparison.OrdinalIgnoreCase);
         }
     }
     public class SearchLoginIPaddressUsername
