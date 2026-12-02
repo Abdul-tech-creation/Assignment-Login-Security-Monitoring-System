@@ -6,7 +6,58 @@ using System.Threading.Tasks;
 
 namespace Assignment_Login_Security_Monitoring_System
 {
+    public interface ISecurityCommand
+    {
+        List<string> Evaluate(List<LoginAttempts> loginAttempts);
+    }
     internal class AnalyseLoginActivity
     {
+    }
+    public class FailedLoginAttemptsCommand : ISecurityCommand
+    {
+        public List<string> Evaluate(List<LoginAttempts> loginAttempts)
+        {
+            List<string> attempts = new List<string>();
+            Dictionary<string, int> failedAttemptsCount = new Dictionary<string, int>();
+            foreach (var attempt in loginAttempts)
+                if (!attempt.Status)
+                {
+                    if (failedAttemptsCount.ContainsKey(attempt.Username))
+                        failedAttemptsCount[attempt.Username]++;
+                    else
+                        failedAttemptsCount[attempt.Username] = 1;
+                }
+            foreach (var entry in failedAttemptsCount)
+                if (entry.Value >= 3)
+                    attempts.Add($"User {entry.Key} has {entry.Value} failed login attempts.");
+            return attempts;
+        }
+    }
+    public class SuccessfulAfterFailedAttemptCommand : ISecurityCommand
+    {
+        public List<string> Evaluate(List<LoginAttempts> loginAttempts)
+        {
+            List<string> findings = new List<string>();
+            Dictionary<string, int> consecutiveFails = new Dictionary<string, int>();
+            foreach (var attempt in loginAttempts)
+            {
+                if (!attempt.Status)
+                {
+                    if (consecutiveFails.ContainsKey(attempt.Username))
+                        consecutiveFails[attempt.Username]++;
+                    else
+                        consecutiveFails[attempt.Username] = 1;
+                }
+                else
+                {
+                    if (consecutiveFails.ContainsKey(attempt.Username) && consecutiveFails[attempt.Username] >= 3)
+                    {
+                        findings.Add($"User {attempt.Username} had {consecutiveFails[attempt.Username]} failed attempts followed by a successful login.");
+                    }
+                    consecutiveFails[attempt.Username] = 0;
+                }
+            }
+            return findings;
+        }
     }
 }
