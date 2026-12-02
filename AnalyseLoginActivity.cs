@@ -60,4 +60,24 @@ namespace Assignment_Login_Security_Monitoring_System
             return findings;
         }
     }
+    public class MultipleIPAddressesCommand : ISecurityCommand
+    {
+        public List<string> Evaluate(List<LoginAttempts> loginAttempts)
+        {
+            List<string> findings = new List<string>();
+            Dictionary<string, HashSet<string>> userIPs = new Dictionary<string, HashSet<string>>();
+            foreach (var attempt in loginAttempts)
+            {
+                if (!userIPs.ContainsKey(attempt.Username))
+                    userIPs[attempt.Username] = new HashSet<string>();
+                userIPs[attempt.Username].Add(attempt.IPAddress);
+            }
+            foreach (var entry in userIPs)
+            {
+                if (entry.Value.Count > 1)
+                    findings.Add($"User {entry.Key} has logged in from multiple IP addresses: {string.Join(", ", entry.Value)}");
+            }
+            return findings;
+        }
+    }
 }
