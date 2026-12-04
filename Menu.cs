@@ -8,9 +8,7 @@ namespace Assignment_Login_Security_Monitoring_System
 {
     internal class Menu
     { 
-        public string menuline1 = "=========================";
-        public string menuline2 = "       Main Menu         ";
-        public string menuline3 = "=========================";
+        
         private List<LoginAttempts> loginAttempts = new List<LoginAttempts>();
         public void userInput()
         {
@@ -35,10 +33,10 @@ namespace Assignment_Login_Security_Monitoring_System
                           SortData sortData = new SortData();
                           sortData.ExecuteSortByUsername(loginAttempts);
                           break;
-                    case "5":
+                    /*case "5":
                           ViewSecurityReports viewSecurityReports = new ViewSecurityReports();
                           viewSecurityReports.ViewReports();
-                          break; */
+                          break;*/
                     case "6":
                         Console.WriteLine("Exiting the program...");
                         Environment.Exit(0);
@@ -61,9 +59,9 @@ namespace Assignment_Login_Security_Monitoring_System
 
         public void DisplayPartOfMenu()
         {
-            Console.WriteLine(menuline1);
-            Console.WriteLine(menuline2);
-            Console.WriteLine(menuline3);
+            Console.WriteLine( "=========================");
+            Console.WriteLine("         Main Menu        ");
+            Console.WriteLine( "=========================");
         }
         
         public void DisplayFullMenu()

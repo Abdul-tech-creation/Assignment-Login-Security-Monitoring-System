@@ -13,6 +13,16 @@ namespace Assignment_Login_Security_Monitoring_System
     internal class AnalyseLoginActivity
     {
     }
+
+    public class CommonIpAttemptsCommand : ISecurityCommand
+    {
+        public List<string> Evaluate(List<LoginAttempts> loginAttempts)
+        {
+            List <string> attempts = new List<string>();
+            Dictionary<string, int> ipAttemptsCount = new Dictionary<string, int>();
+
+        }
+    }
     public class FailedLoginAttemptsCommand : ISecurityCommand
     {
         public List<string> Evaluate(List<LoginAttempts> loginAttempts)
