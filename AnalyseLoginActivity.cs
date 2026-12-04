@@ -70,7 +70,7 @@ namespace Assignment_Login_Security_Monitoring_System
             return findings;
         }
     }
-    public class MultipleIPAddressesCommand : ISecurityCommand
+    public class MultipleIPAddressesFromSameUsernameCommand : ISecurityCommand
     {
         public List<string> Evaluate(List<LoginAttempts> loginAttempts)
         {
