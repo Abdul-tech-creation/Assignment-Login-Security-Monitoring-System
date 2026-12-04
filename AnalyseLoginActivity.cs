@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -12,18 +13,51 @@ namespace Assignment_Login_Security_Monitoring_System
     }
     internal class AnalyseLoginActivity
     {
+        private List<ISecurityCommand> securityCommands;
+        public AnalyseLoginActivity()
+        {
+            securityCommands = new List<ISecurityCommand>
+            {
+                new CommonIpAttemptsCommandfromDifferentUsernames(),
+                new FailedLoginAttemptsCommand(),
+                new SuccessfulAfterFailedAttemptCommand(),
+                new MultipleIPAddressesFromSameUsernameCommand()
+            };
+        }
+
+        public List<string> AnalyseData(List<LoginAttempts> loginAttempts)
+        {
+            List<string> results = new List<string>();
+            foreach (var command in securityCommands)
+            {
+                results.AddRange(command.Evaluate(loginAttempts));
+            }
+            return results;
+        }
     }
 
-    public class CommonIpAttemptsCommand : ISecurityCommand
+    public class CommonIpAttemptsCommandfromDifferentUsernames : ISecurityCommand
     {
         public List<string> Evaluate(List<LoginAttempts> loginAttempts)
         {
-            List <string> attempts = new List<string>();
-            Dictionary<string, int> ipAttemptsCount = new Dictionary<string, int>();
-
+            List<string> findings = new List<string>();
+            Dictionary<string,int> IPaddress = new Dictionary<string, int>();
+            foreach (var attempts in loginAttempts)
+            {
+                if (!IPaddress.ContainsKey(attempts.IPAddress))
+                    IPaddress[attempts.IPAddress] = 0;
+                IPaddress[attempts.IPAddress]++;
+            }
+            foreach (var entry in IPaddress)
+            {
+                if (entry.Value > 10)
+                    findings.Add($"IP address {entry.Key} has been used {entry.Value} times (more than 10 times, this is suspicious).");
+            }
+            return findings;
         }
     }
-    public class FailedLoginAttemptsCommand : ISecurityCommand
+
+public class FailedLoginAttemptsCommand : ISecurityCommand
     {
         public List<string> Evaluate(List<LoginAttempts> loginAttempts)
         {
