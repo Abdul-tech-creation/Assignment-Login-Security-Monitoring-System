@@ -33,10 +33,10 @@ namespace Assignment_Login_Security_Monitoring_System
                           SortData sortData = new SortData();
                           sortData.ExecuteSortByUsername(loginAttempts);
                           break;
-                    /*case "5":
+                    case "5":
                           ViewSecurityReports viewSecurityReports = new ViewSecurityReports();
-                          viewSecurityReports.ViewReports();
-                          break;*/
+                          viewSecurityReports.DisplayReport(securityFindings);
+                          break;
                     case "6":
                         Console.WriteLine("Exiting the program...");
                         Environment.Exit(0);
