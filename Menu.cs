@@ -7,8 +7,8 @@ using System.Threading.Tasks;
 namespace Assignment_Login_Security_Monitoring_System
 {
     internal class Menu
-    { 
-        
+    {
+        public List<string> securityFindings = new List<string>();
         private List<LoginAttempts> loginAttempts = new List<LoginAttempts>();
         public void userInput()
         {
@@ -21,10 +21,10 @@ namespace Assignment_Login_Security_Monitoring_System
                         LoadLoginData loadLoginData = new LoadLoginData();
                         loginAttempts = loadLoginData.LoadingLoginData();
                         break;
-                   /* case "2":
-                          AnalyseLoginActivity analyseLoginActivity = new AnalyseLoginActivity();
-                          analyseLoginActivity.AnalyseData();
-                          break;*/
+                    case "2":
+                        AnalyseLoginActivity analyseLoginActivity = new AnalyseLoginActivity();
+                        securityFindings = analyseLoginActivity.AnalyseData(loginAttempts);
+                        break;
                     case "3":
                         SearchLoginIPaddressUsername searchLoginIPaddressUsername = new SearchLoginIPaddressUsername();
                           searchLoginIPaddressUsername.ExecuteSearch(loginAttempts);

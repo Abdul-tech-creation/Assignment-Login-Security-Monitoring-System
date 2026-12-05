@@ -13,6 +13,7 @@ namespace Assignment_Login_Security_Monitoring_System
     }
     internal class AnalyseLoginActivity
     {
+        
         private List<ISecurityCommand> securityCommands;
         public AnalyseLoginActivity()
         {
@@ -31,6 +32,7 @@ namespace Assignment_Login_Security_Monitoring_System
             foreach (var command in securityCommands)
             {
                 results.AddRange(command.Evaluate(loginAttempts));
+                Logger.GetInstance().Log($"Executed {command.GetType().Name} and found {results.Count} issues.");
             }
             return results;
         }
