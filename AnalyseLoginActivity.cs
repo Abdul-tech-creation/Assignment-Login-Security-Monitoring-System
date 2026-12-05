@@ -13,7 +13,27 @@ namespace Assignment_Login_Security_Monitoring_System
     }
     internal class AnalyseLoginActivity
     {
-        
+        public List<string> ExecuteAnalysis(List<LoginAttempts> loginAttempts)
+        {
+            if (loginAttempts.Count == 0)
+            {
+                Console.WriteLine("No login data available for analysis. Please first load the data.");
+                return new List<String>();
+            }
+            else
+            {
+                List<string> findings = AnalyseData(loginAttempts);
+                if (findings.Count == 0)
+                {
+                    Console.WriteLine("Analysis complete. Found " + findings.Count + " suspicious activities." );
+                }
+                else
+                {
+                    Console.WriteLine("Analysis complete. Found " + findings.Count + " suspicious activities. Select Option 5 to view reports.");
+                }
+                return findings;
+            }
+        }
         private List<ISecurityCommand> securityCommands;
         public AnalyseLoginActivity()
         {

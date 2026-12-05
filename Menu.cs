@@ -23,7 +23,7 @@ namespace Assignment_Login_Security_Monitoring_System
                         break;
                     case "2":
                         AnalyseLoginActivity analyseLoginActivity = new AnalyseLoginActivity();
-                        securityFindings = analyseLoginActivity.AnalyseData(loginAttempts);
+                        securityFindings = analyseLoginActivity.ExecuteAnalysis(loginAttempts);
                         break;
                     case "3":
                         SearchLoginIPaddressUsername searchLoginIPaddressUsername = new SearchLoginIPaddressUsername();
