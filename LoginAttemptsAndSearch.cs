@@ -10,24 +10,24 @@ using System.Threading.Tasks;
 namespace Assignment_Login_Security_Monitoring_System
 {
     /// <summary>
-    /// 
+    /// Base class for security log's entry with date and time, ip address
     /// </summary>
     public class SecurityLog
     {
         /// <summary>
-        /// 
+        /// gets or sets date of the login attempt
         /// </summary>
         public string Date { get; set; }
         /// <summary>
-        /// 
+        /// gets or sets time of the login attempt
         /// </summary>
         public string Time { get; set; }
         /// <summary>
-        /// 
+        /// gets or sets ip address of the login attempt
         /// </summary>
         public string IPAddress { get; set; }
         /// <summary>
-        /// 
+        /// Returns the details for date, time and ipaddress in a formatted string
         /// </summary>
         /// <returns></returns>
         public virtual string GetDetails()
@@ -37,20 +37,20 @@ namespace Assignment_Login_Security_Monitoring_System
 
     }
     /// <summary>
-    /// 
+    /// Shows an individual user login attempts with date, time, username and boolean. by having security log as base class and inheriting from it, with alphebetical comparison by username
     /// </summary>
     public class LoginAttempts : SecurityLog, IComparable<LoginAttempts>
     {
         /// <summary>
-        /// 
+        /// gets or sets username of the login attempt
         /// </summary>
         public string Username { get; set; }
         /// <summary>
-        /// 
+        /// gets or sets status of the login attempt
         /// </summary>
         public bool Status { get; set; }
         /// <summary>
-        /// 
+        /// returns the details after overriding the initial getdetails method from the base class adds username and status to the string
         /// </summary>
         /// <returns></returns>
         public override string GetDetails()
@@ -58,7 +58,7 @@ namespace Assignment_Login_Security_Monitoring_System
             return ($"Date: {Date}, Time: {Time}, IP Address: {IPAddress}, Username: {Username}, Status: {Status}");
         }
         /// <summary>
-        /// 
+        /// Compares this login attempt to another by username for aphabetical sorting while ignoring case
         /// </summary>
         /// <param name="other"></param>
         /// <returns></returns>
@@ -69,12 +69,12 @@ namespace Assignment_Login_Security_Monitoring_System
         }
     }
     /// <summary>
-    /// 
+    /// Ignores inputted case and gives console search across the loaded data
     /// </summary>
     public class SearchLoginIPaddressUsername
     {
         /// <summary>
-        /// 
+        /// filters login attempts by matching username or ip address, ignoring the case and returning count of matching records. Logging using singleton logger class
         /// </summary>
         /// <param name="loginAttempts"></param>
         /// <param name="username"></param>
@@ -108,7 +108,7 @@ namespace Assignment_Login_Security_Monitoring_System
         }
 
         /// <summary>
-        /// 
+        /// Asks the user for either username or ip address or both to narrow down a search in the data/match and display the data searched for
         /// </summary>
         /// <param name="loginAttempts"></param>
         public void ExecuteSearch(IEnumerable<LoginAttempts> loginAttempts)

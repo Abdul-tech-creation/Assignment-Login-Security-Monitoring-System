@@ -8,24 +8,24 @@ using System.Threading.Tasks;
 namespace Assignment_Login_Security_Monitoring_System
 {
     /// <summary>
-    /// 
+    /// Defines the command pattern interface for security detection commands that evaulate login attempts and return alerts.
     /// </summary>
     public interface ISecurityCommand
     {
         /// <summary>
-        /// 
+        /// Evaluates provided login attempts using the security commands and returns list of findings
         /// </summary>
         /// <param name="loginAttempts"></param>
         /// <returns></returns>
         List<string> Evaluate(List<LoginAttempts> loginAttempts);
     }
     /// <summary>
-    /// 
+    /// Shows security analysis by running all registered security command rules against the login data
     /// </summary>
     public class AnalyseLoginActivity
     {
         /// <summary>
-        /// 
+        /// Validates if the login attempts list is empty or null., runs the analyse data command and returns findings
         /// </summary>
         /// <param name="loginAttempts"></param>
         /// <returns></returns>
@@ -53,7 +53,7 @@ namespace Assignment_Login_Security_Monitoring_System
         }
         private List<ISecurityCommand> securityCommands;
         /// <summary>
-        /// 
+        /// initializes the list of security command rules
         /// </summary>
         public AnalyseLoginActivity()
         {
@@ -67,7 +67,7 @@ namespace Assignment_Login_Security_Monitoring_System
             };
         }
         /// <summary>
-        /// 
+        /// Executes all security command rules , logs findings, and returns the list of findings
         /// </summary>
         /// <param name="loginAttempts"></param>
         /// <returns></returns>
@@ -84,12 +84,12 @@ namespace Assignment_Login_Security_Monitoring_System
         }
     }
     /// <summary>
-    /// 
+    /// security command that alerts when an ip address is used by 3 or more different usernames
     /// </summary>
     public class CommonIpAttemptsCommandfromDifferentUsernames : ISecurityCommand
     {
         /// <summary>
-        /// 
+        /// groups distinct usernames per ip address and flags IPs shared by 3 or more usernames
         /// </summary>
         /// <param name="loginAttempts"></param>
         /// <returns></returns>
@@ -113,12 +113,12 @@ namespace Assignment_Login_Security_Monitoring_System
     }
 
     /// <summary>
-    /// 
+    /// security command that flags IP addresses with more than 10 login attempts
     /// </summary>
 public class HighFailedAttemptsCommand : ISecurityCommand
     {
         /// <summary>
-        /// 
+        /// Counts login attempts per IP address and flags those with more than 10 attempts
         /// </summary>
         /// <param name="loginAttempts"></param>
         /// <returns></returns>
@@ -142,12 +142,12 @@ public class HighFailedAttemptsCommand : ISecurityCommand
         }
     }
     /// <summary>
-    /// 
+    /// security command that flags users with 3 or more failed login attempts
     /// </summary>
     public class FailedLoginAttemptsCommand : ISecurityCommand
     {
         /// <summary>
-        /// 
+        /// security command that flags users with 3 or more failed login attempts
         /// </summary>
         /// <param name="loginAttempts"></param>
         /// <returns></returns>
@@ -170,12 +170,12 @@ public class HighFailedAttemptsCommand : ISecurityCommand
         }
     }
     /// <summary>
-    /// 
+    /// security command that flags users who had 3 or more failed attempts followed by a successful login
     /// </summary>
     public class SuccessfulAfterFailedAttemptCommand : ISecurityCommand
     {
         /// <summary>
-        /// 
+        /// tracks consecutive failed attempts and flags users who failed 3 times or more and then succeed
         /// </summary>
         /// <param name="loginAttempts"></param>
         /// <returns></returns>
@@ -205,12 +205,12 @@ public class HighFailedAttemptsCommand : ISecurityCommand
         }
     }
     /// <summary>
-    /// 
+    /// security command that flags username logged in from different ip addresses
     /// </summary>
     public class MultipleIPAddressesFromSameUsernameCommand : ISecurityCommand
     {
         /// <summary>
-        /// 
+        /// tracks different ip addresses for a username and flags if different ip addresses are used by the same username
         /// </summary>
         /// <param name="loginAttempts"></param>
         /// <returns></returns>

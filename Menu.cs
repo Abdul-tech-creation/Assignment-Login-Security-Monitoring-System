@@ -7,14 +7,14 @@ using System.Threading.Tasks;
 namespace Assignment_Login_Security_Monitoring_System
 {
     /// <summary>
-    /// 
+    /// Start of class which initializes the menu and user input and displays the menu with the loop
     /// </summary>
     public class Menu
     {
         private List<string> securityFindings = new List<string>();
         private List<LoginAttempts> loginAttempts = new List<LoginAttempts>();
         /// <summary>
-        /// 
+        /// Contains the loop for the menu and has string with user choice, calls which ever method is needed depending on user input. Contains try catch for exceptions.
         /// </summary>
         public void userInput()
         {
@@ -62,7 +62,7 @@ namespace Assignment_Login_Security_Monitoring_System
             }
         }
         /// <summary>
-        /// 
+        /// Displays the menu ui
         /// </summary>
         public void DisplayPartOfMenu()
         {
@@ -72,7 +72,7 @@ namespace Assignment_Login_Security_Monitoring_System
         }
         
         /// <summary>
-        /// 
+        /// Displays the menu's options
         /// </summary>
         public void DisplayFullMenu()
         {

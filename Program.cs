@@ -8,7 +8,7 @@ using System.IO;
 namespace Assignment_Login_Security_Monitoring_System
 {
     /// <summary>
-    /// 
+    /// starts continuous loop for the menu and user input, shows menu and uses methods from other classes
     /// </summary>
     public class Program
     {

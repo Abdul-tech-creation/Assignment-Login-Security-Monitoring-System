@@ -9,12 +9,12 @@ using System.Text.Json;
 namespace Assignment_Login_Security_Monitoring_System
 {
     /// <summary>
-    /// 
+    /// Displays suspicious activities and handles exporting login data to json file
     /// </summary>
     public class ViewSecurityReports
     {
         /// <summary>
-        /// 
+        /// prints all security findings, logs the report view, exports the data to json file if user wants to 
         /// </summary>
         /// <param name="findings"></param>
         public void DisplayReport(List<string> findings)

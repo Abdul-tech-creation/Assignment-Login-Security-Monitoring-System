@@ -12,16 +12,16 @@ using System.Runtime.ExceptionServices;
 namespace Assignment_Login_Security_Monitoring_System
 {
     /// <summary>
-    /// 
+    /// handles reading, validating and deserializing login data from the file
     /// </summary>
     public class LoadLoginData
     {
         /// <summary>
-        /// 
+        /// gets or sets the file path for the login data
         /// </summary>
         public string filePath { get; set; }
         /// <summary>
-        /// 
+        /// asks user for file path to load login data, validates file extension or json format, asks user to confirm loaded data, logs errors or confirmation using logger class
         /// </summary>
         /// <returns></returns>
         public List<LoginAttempts> LoadingLoginData()

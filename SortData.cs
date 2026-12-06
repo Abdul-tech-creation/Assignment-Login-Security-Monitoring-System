@@ -9,13 +9,13 @@ using System.Threading.Tasks;
 namespace Assignment_Login_Security_Monitoring_System
 {
     /// <summary>
-    /// 
+    /// Gives bubble sort routines for sorting data by username, date and time, ip address and failed attempts.
     /// </summary>
 
     public class SortData
     {
         /// <summary>
-        /// 
+        /// list of login attempts to be sorted by username, using bubble sort algorithm
         /// </summary>
         /// <param name="loginAttempts"></param>
         /// <returns></returns>
@@ -42,7 +42,7 @@ namespace Assignment_Login_Security_Monitoring_System
             return sorted;
         }
         /// <summary>
-        /// 
+        /// Tells the user to choose from the list of sorting options then calls the method to sort the data depending on chosen option.
         /// </summary>
         /// <param name="loginAttempts"></param>
         public void ExecuteSortByUsername(List<LoginAttempts> loginAttempts)
@@ -101,7 +101,7 @@ namespace Assignment_Login_Security_Monitoring_System
             }
         }
         /// <summary>
-        /// 
+        /// Sorts login attempts by date and time, using bubble sort algorithm.
         /// </summary>
         /// <param name="loginAttempts"></param>
         /// <returns></returns>
@@ -130,7 +130,7 @@ namespace Assignment_Login_Security_Monitoring_System
             return sorted;
         }
         /// <summary>
-        /// 
+        /// sorts login attempts by IP address, using bubble sort algorithm.
         /// </summary>
         /// <param name="loginAttempts"></param>
         /// <returns></returns>
@@ -157,7 +157,7 @@ namespace Assignment_Login_Security_Monitoring_System
             return sorted;
         }
         /// <summary>
-        /// 
+        /// sorts login attempts by failed attempts, using bubble sort algorithm.
         /// </summary>
         /// <param name="loginAttempts"></param>
         /// <returns></returns>
