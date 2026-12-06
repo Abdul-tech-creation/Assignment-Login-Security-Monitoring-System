@@ -12,7 +12,7 @@ namespace Assignment_Login_Security_Monitoring_System
         static void Main(string[] args)
         {
             Menu menu = new Menu();
-            new List<LoginAttempts>();
+            
 
             while (true)
             {

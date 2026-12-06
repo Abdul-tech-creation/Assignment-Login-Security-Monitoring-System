@@ -22,8 +22,9 @@ namespace Assignment_Login_Security_Monitoring_System
             public void Log(string message)
             {
                 string entry = "[LOG - " + DateTime.Now.ToString(" HH:mm:ss ") + "] " + message;
-                Console.WriteLine(entry); // still prints to console
-                File.AppendAllText(logFile, entry + "\n"); // now also writes to file
+            Console.WriteLine();
+            Console.WriteLine(entry);
+            File.AppendAllText(logFile, entry + "\n");
             }
         }
 }
