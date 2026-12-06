@@ -43,7 +43,8 @@ namespace Assignment_Login_Security_Monitoring_System
                 new CommonIpAttemptsCommandfromDifferentUsernames(),
                 new FailedLoginAttemptsCommand(),
                 new SuccessfulAfterFailedAttemptCommand(),
-                new MultipleIPAddressesFromSameUsernameCommand()
+                new MultipleIPAddressesFromSameUsernameCommand(),
+                new HighFailedAttemptsCommand()
             };
         }
 
@@ -81,7 +82,28 @@ namespace Assignment_Login_Security_Monitoring_System
         }
     }
 
-public class FailedLoginAttemptsCommand : ISecurityCommand
+public class HighFailedAttemptsCommand : ISecurityCommand
+    {
+        public List<string> Evaluate(List<LoginAttempts> loginAttempts)
+        {
+            List<string> findings = new List<string>();
+            Dictionary<string, int> ipAttemptsCount = new Dictionary<string, int>();
+            foreach (var attempt in loginAttempts)
+                {
+                    if (string.IsNullOrWhiteSpace(attempt.IPAddress))
+                        continue;
+                    if (ipAttemptsCount.ContainsKey(attempt.IPAddress))
+                        ipAttemptsCount[attempt.IPAddress]++;
+                    else
+                        ipAttemptsCount[attempt.IPAddress] = 1;
+                }
+            foreach (var entry in ipAttemptsCount)
+                if (entry.Value > 10)
+                    findings.Add($"IP address {entry.Key} has {entry.Value} login attempts. (exceeds threshold of 10)");
+            return findings;
+        }
+    }
+    public class FailedLoginAttemptsCommand : ISecurityCommand
     {
         public List<string> Evaluate(List<LoginAttempts> loginAttempts)
         {
