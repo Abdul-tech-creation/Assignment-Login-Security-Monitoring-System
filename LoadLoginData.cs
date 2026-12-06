@@ -24,6 +24,13 @@ namespace Assignment_Login_Security_Monitoring_System
                 filePath = Console.ReadLine();
                 Console.WriteLine();
                 List<LoginAttempts> parsedData = JsonSerializer.Deserialize<List<LoginAttempts>>(File.ReadAllText(filePath));
+                if (parsedData == null || parsedData.Count == 0)
+                {
+                    Logger.GetInstance().Log("No login data found in the file.");
+                    Console.WriteLine("No login data found in file. Check the file and try again.");
+                    Console.WriteLine();
+                    return new List<LoginAttempts>();
+                }
 
 
                 foreach (var item in parsedData)
