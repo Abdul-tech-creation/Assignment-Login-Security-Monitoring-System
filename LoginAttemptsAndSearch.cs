@@ -63,9 +63,9 @@ namespace Assignment_Login_Security_Monitoring_System
 
         public void ExecuteSearch(IEnumerable<LoginAttempts> loginAttempts)
         {
-            Console.WriteLine("Enter Username (Press enter to skip)");
+            Console.Write("Enter Username (Press enter to skip)");
             string username = Console.ReadLine();
-            Console.WriteLine("Enter IP Address(Press enter to skip)");
+            Console.Write("Enter IP Address(Press enter to skip)");
             string ipAddress = Console.ReadLine();
 
 
