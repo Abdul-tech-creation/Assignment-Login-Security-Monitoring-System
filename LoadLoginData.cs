@@ -22,6 +22,11 @@ namespace Assignment_Login_Security_Monitoring_System
                 
                 Console.Write("Enter the file path for the login data (i.e. D:\\Documents\\Assignment\\loginData.txt ): ");
                 filePath = Console.ReadLine();
+                string extension = Path.GetExtension(filePath);
+                if (!extension.Equals (".json", StringComparison.OrdinalIgnoreCase) && !extension.Equals (".txt", StringComparison.OrdinalIgnoreCase))
+                {
+                    throw new FormatException("Invalid file format. Please provide a .json or .txt file.");
+                }
                 Console.WriteLine();
                 List<LoginAttempts> parsedData = JsonSerializer.Deserialize<List<LoginAttempts>>(File.ReadAllText(filePath));
                 if (parsedData == null || parsedData.Count == 0)
