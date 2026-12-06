@@ -19,13 +19,13 @@ namespace Assignment_Login_Security_Monitoring_System
             }
             else
             {
-                Console.WriteLine("Suspicious Activities Report:");
+                Console.WriteLine("\nSuspicious Activities Report:\n");
                 foreach (var finding in findings)
                 {
                     Console.WriteLine(finding);
                 }
                 Logger.GetInstance().Log("Displayed security report with " + findings.Count + " findings.");
-                Console.WriteLine("Export report to JSON (y/n)?");
+                Console.WriteLine("\nExport report to JSON (y/n)?");
                 string exportChoice = Console.ReadLine();
                 if (exportChoice.ToLower() == "y")
                 {
@@ -34,7 +34,7 @@ namespace Assignment_Login_Security_Monitoring_System
                         string jsonReport = JsonSerializer.Serialize(findings, new JsonSerializerOptions { WriteIndented = true });
                         string filePath = Path.GetFullPath("SecurityReport.json");
                         File.WriteAllText("SecurityReport.json", jsonReport);
-                        Console.WriteLine($"Report exported to SecurityReport.json at: {filePath}");
+                        Console.WriteLine($"\nReport exported to SecurityReport.json at: {filePath}\n");
                         Logger.GetInstance().Log("Exported security report to SecurityReport.json");
 
                     }
