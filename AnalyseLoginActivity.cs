@@ -23,6 +23,7 @@ namespace Assignment_Login_Security_Monitoring_System
             else
             {
                 List<string> findings = AnalyseData(loginAttempts);
+                Console.WriteLine();
                 if (findings.Count == 0)
                 {
                     Console.WriteLine("Analysis complete. Found " + findings.Count + " suspicious activities." );
@@ -74,7 +75,7 @@ namespace Assignment_Login_Security_Monitoring_System
             foreach (var entry in IPaddress)
             {
                 if (entry.Value.Count >= 3)
-                    findings.Add($"IP address {entry.Key} has been used by {entry.Value.Count} different users (more than 3 users, this is suspicious).");
+                    findings.Add($"IP address {entry.Key} has been used by {entry.Value.Count} different users (3 or more users, this is suspicious).");
             }
             return findings;
         }
