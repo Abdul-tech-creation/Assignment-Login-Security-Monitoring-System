@@ -71,7 +71,39 @@ namespace Assignment_Login_Security_Monitoring_System
                 return null;
 
             }
-
+            catch (ArgumentException)
+            {
+                Console.Clear();
+                Logger.GetInstance().Log("Exception detected, You haven't entered anything");
+                Console.WriteLine("Check the file path and try again.");
+                Console.WriteLine();
+                Menu menu = new Menu();
+                menu.DisplayFullMenu();
+                menu.userInput();
+                return null;
+            }
+            catch(JsonException)
+            {
+                Console.Clear();
+                Logger.GetInstance().Log("Exception detected, Json file is not formatted correctly.");
+                Console.WriteLine("Check the file path and try again.");
+                Console.WriteLine();
+                Menu menu = new Menu();
+                menu.DisplayFullMenu();
+                menu.userInput();
+                return null;
+            }
+            catch (Exception ex)
+            {
+                Console.Clear();
+                Logger.GetInstance().Log($"Exception detected: {ex.Message}");
+                Console.WriteLine("An unexpected error occurred. Please check the file path and try again.");
+                Console.WriteLine();
+                Menu menu = new Menu();
+                menu.DisplayFullMenu();
+                menu.userInput();
+                return null;
+            }
         }
     }
 
