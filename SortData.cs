@@ -9,8 +9,14 @@ namespace Assignment_Login_Security_Monitoring_System
 {
     internal class SortData
     {
+        
         public List<LoginAttempts> SortByUsername(List<LoginAttempts> loginAttempts)
         {
+            if (loginAttempts == null || loginAttempts.Count == 0)
+            {
+                Console.WriteLine("No login data available. Please first load the data.");
+                return new List<LoginAttempts>();
+            }
             List<LoginAttempts> sorted = new List<LoginAttempts>(loginAttempts);
             for (int i = 0; i < sorted.Count - 1; i++)
             {
@@ -28,6 +34,11 @@ namespace Assignment_Login_Security_Monitoring_System
         }
         public void ExecuteSortByUsername(List<LoginAttempts> loginAttempts)
         {
+            if (loginAttempts == null || loginAttempts.Count == 0)
+            {
+                Console.WriteLine("No login data available. Please first load the data.");
+                return;
+            }
             List<LoginAttempts> sorted = SortByUsername(loginAttempts);
             Console.WriteLine();
             if (sorted.Count > 0)
