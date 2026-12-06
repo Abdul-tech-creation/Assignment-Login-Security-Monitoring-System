@@ -7,12 +7,28 @@ using System.Threading.Tasks;
 
 namespace Assignment_Login_Security_Monitoring_System
 {
+    /// <summary>
+    /// 
+    /// </summary>
     public interface ISecurityCommand
     {
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="loginAttempts"></param>
+        /// <returns></returns>
         List<string> Evaluate(List<LoginAttempts> loginAttempts);
     }
-    internal class AnalyseLoginActivity
+    /// <summary>
+    /// 
+    /// </summary>
+    public class AnalyseLoginActivity
     {
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="loginAttempts"></param>
+        /// <returns></returns>
         public List<string> ExecuteAnalysis(List<LoginAttempts> loginAttempts)
         {
             if (loginAttempts == null || loginAttempts.Count == 0)
@@ -36,6 +52,9 @@ namespace Assignment_Login_Security_Monitoring_System
             }
         }
         private List<ISecurityCommand> securityCommands;
+        /// <summary>
+        /// 
+        /// </summary>
         public AnalyseLoginActivity()
         {
             securityCommands = new List<ISecurityCommand>
@@ -47,7 +66,11 @@ namespace Assignment_Login_Security_Monitoring_System
                 new HighFailedAttemptsCommand()
             };
         }
-
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="loginAttempts"></param>
+        /// <returns></returns>
         public List<string> AnalyseData(List<LoginAttempts> loginAttempts)
         {
             List<string> results = new List<string>();
@@ -60,9 +83,16 @@ namespace Assignment_Login_Security_Monitoring_System
             return results;
         }
     }
-
+    /// <summary>
+    /// 
+    /// </summary>
     public class CommonIpAttemptsCommandfromDifferentUsernames : ISecurityCommand
     {
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="loginAttempts"></param>
+        /// <returns></returns>
         public List<string> Evaluate(List<LoginAttempts> loginAttempts)
         {
             List<string> findings = new List<string>();
@@ -82,8 +112,16 @@ namespace Assignment_Login_Security_Monitoring_System
         }
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
 public class HighFailedAttemptsCommand : ISecurityCommand
     {
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="loginAttempts"></param>
+        /// <returns></returns>
         public List<string> Evaluate(List<LoginAttempts> loginAttempts)
         {
             List<string> findings = new List<string>();
@@ -103,8 +141,16 @@ public class HighFailedAttemptsCommand : ISecurityCommand
             return findings;
         }
     }
+    /// <summary>
+    /// 
+    /// </summary>
     public class FailedLoginAttemptsCommand : ISecurityCommand
     {
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="loginAttempts"></param>
+        /// <returns></returns>
         public List<string> Evaluate(List<LoginAttempts> loginAttempts)
         {
             List<string> attempts = new List<string>();
@@ -123,8 +169,16 @@ public class HighFailedAttemptsCommand : ISecurityCommand
             return attempts;
         }
     }
+    /// <summary>
+    /// 
+    /// </summary>
     public class SuccessfulAfterFailedAttemptCommand : ISecurityCommand
     {
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="loginAttempts"></param>
+        /// <returns></returns>
         public List<string> Evaluate(List<LoginAttempts> loginAttempts)
         {
             List<string> findings = new List<string>();
@@ -150,8 +204,16 @@ public class HighFailedAttemptsCommand : ISecurityCommand
             return findings;
         }
     }
+    /// <summary>
+    /// 
+    /// </summary>
     public class MultipleIPAddressesFromSameUsernameCommand : ISecurityCommand
     {
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="loginAttempts"></param>
+        /// <returns></returns>
         public List<string> Evaluate(List<LoginAttempts> loginAttempts)
         {
             List<string> findings = new List<string>();

@@ -6,10 +6,16 @@ using System.Threading.Tasks;
 
 namespace Assignment_Login_Security_Monitoring_System
 {
-    internal class Menu
+    /// <summary>
+    /// 
+    /// </summary>
+    public class Menu
     {
-        public List<string> securityFindings = new List<string>();
+        private List<string> securityFindings = new List<string>();
         private List<LoginAttempts> loginAttempts = new List<LoginAttempts>();
+        /// <summary>
+        /// 
+        /// </summary>
         public void userInput()
         {
             Console.WriteLine("Enter your choice (1-6): ");
@@ -55,7 +61,9 @@ namespace Assignment_Login_Security_Monitoring_System
                 Console.WriteLine();
             }
         }
-
+        /// <summary>
+        /// 
+        /// </summary>
         public void DisplayPartOfMenu()
         {
             Console.WriteLine( "=========================");
@@ -63,6 +71,9 @@ namespace Assignment_Login_Security_Monitoring_System
             Console.WriteLine( "=========================");
         }
         
+        /// <summary>
+        /// 
+        /// </summary>
         public void DisplayFullMenu()
         {
             Console.WriteLine();

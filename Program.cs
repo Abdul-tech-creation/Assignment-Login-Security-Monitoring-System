@@ -7,7 +7,10 @@ using System.IO;
 
 namespace Assignment_Login_Security_Monitoring_System
 {
-    internal class Program
+    /// <summary>
+    /// 
+    /// </summary>
+    public class Program
     {
         static void Main(string[] args)
         {

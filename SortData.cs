@@ -8,9 +8,17 @@ using System.Threading.Tasks;
 
 namespace Assignment_Login_Security_Monitoring_System
 {
+    /// <summary>
+    /// 
+    /// </summary>
 
-    internal class SortData
+    public class SortData
     {
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="loginAttempts"></param>
+        /// <returns></returns>
         public List<LoginAttempts> SortByUsername(List<LoginAttempts> loginAttempts)
         {
             if (loginAttempts == null || loginAttempts.Count == 0)
@@ -33,6 +41,10 @@ namespace Assignment_Login_Security_Monitoring_System
             }
             return sorted;
         }
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="loginAttempts"></param>
         public void ExecuteSortByUsername(List<LoginAttempts> loginAttempts)
         {
             if (loginAttempts == null || loginAttempts.Count == 0)
@@ -88,6 +100,11 @@ namespace Assignment_Login_Security_Monitoring_System
                 Console.WriteLine("No login data available.");
             }
         }
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="loginAttempts"></param>
+        /// <returns></returns>
         public List<LoginAttempts> SortByDateTime(List<LoginAttempts> loginAttempts)
         {
             if (loginAttempts == null || loginAttempts.Count == 0)
@@ -112,6 +129,11 @@ namespace Assignment_Login_Security_Monitoring_System
             }
             return sorted;
         }
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="loginAttempts"></param>
+        /// <returns></returns>
         public List<LoginAttempts> SortByIPAddress(List<LoginAttempts> loginAttempts)
         {
             if (loginAttempts == null || loginAttempts.Count == 0)
@@ -134,6 +156,11 @@ namespace Assignment_Login_Security_Monitoring_System
             }
             return sorted;
         }
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="loginAttempts"></param>
+        /// <returns></returns>
         public List<LoginAttempts> SortbyFailedAttempts(List<LoginAttempts> loginAttempts)
         {
             if (loginAttempts == null || loginAttempts.Count == 0)

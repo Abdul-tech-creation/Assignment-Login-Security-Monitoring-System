@@ -9,34 +9,77 @@ using System.Threading.Tasks;
 
 namespace Assignment_Login_Security_Monitoring_System
 {
+    /// <summary>
+    /// 
+    /// </summary>
     public class SecurityLog
     {
+        /// <summary>
+        /// 
+        /// </summary>
         public string Date { get; set; }
+        /// <summary>
+        /// 
+        /// </summary>
         public string Time { get; set; }
+        /// <summary>
+        /// 
+        /// </summary>
         public string IPAddress { get; set; }
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
         public virtual string GetDetails()
         {
             return ($"Date: {Date}, Time: {Time}, IP Address: {IPAddress}");
         }
 
     }
+    /// <summary>
+    /// 
+    /// </summary>
     public class LoginAttempts : SecurityLog, IComparable<LoginAttempts>
     {
-        
+        /// <summary>
+        /// 
+        /// </summary>
         public string Username { get; set; }
+        /// <summary>
+        /// 
+        /// </summary>
         public bool Status { get; set; }
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
         public override string GetDetails()
         {
             return ($"Date: {Date}, Time: {Time}, IP Address: {IPAddress}, Username: {Username}, Status: {Status}");
         }
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="other"></param>
+        /// <returns></returns>
         public int CompareTo(LoginAttempts other)
         {
             if (other == null) return 1;
             return string.Compare(this.Username, other.Username, StringComparison.OrdinalIgnoreCase);
         }
     }
+    /// <summary>
+    /// 
+    /// </summary>
     public class SearchLoginIPaddressUsername
     {
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="loginAttempts"></param>
+        /// <param name="username"></param>
+        /// <param name="ipAddress"></param>
+        /// <returns></returns>
         public List<LoginAttempts> SearchByUsername(IEnumerable<LoginAttempts> loginAttempts, string username, string ipAddress)
 
         {
@@ -64,6 +107,10 @@ namespace Assignment_Login_Security_Monitoring_System
             return results;
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="loginAttempts"></param>
         public void ExecuteSearch(IEnumerable<LoginAttempts> loginAttempts)
         {
             if (loginAttempts == null || !loginAttempts.Any())

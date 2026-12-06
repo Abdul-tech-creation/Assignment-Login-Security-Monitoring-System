@@ -11,9 +11,19 @@ using System.Runtime.ExceptionServices;
 
 namespace Assignment_Login_Security_Monitoring_System
 {
-    internal class LoadLoginData
+    /// <summary>
+    /// 
+    /// </summary>
+    public class LoadLoginData
     {
+        /// <summary>
+        /// 
+        /// </summary>
         public string filePath { get; set; }
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
         public List<LoginAttempts> LoadingLoginData()
         
         {

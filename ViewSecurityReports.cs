@@ -8,8 +8,15 @@ using System.Text.Json;
 
 namespace Assignment_Login_Security_Monitoring_System
 {
-    internal class ViewSecurityReports
+    /// <summary>
+    /// 
+    /// </summary>
+    public class ViewSecurityReports
     {
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="findings"></param>
         public void DisplayReport(List<string> findings)
         {
             if (findings.Count == 0)
