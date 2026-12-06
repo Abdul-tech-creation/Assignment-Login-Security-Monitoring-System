@@ -33,7 +33,7 @@ namespace Assignment_Login_Security_Monitoring_System
                 }
                 Console.WriteLine();
                 Console.WriteLine("Is this the correct login data? (y/n)");
-            if (Console.ReadLine() == "y")
+            if (Console.ReadLine().ToLower() == "y")
             {
                     Console.Clear();
                     Logger.GetInstance().Log("Login data confirmed.");
