@@ -31,6 +31,7 @@ namespace Assignment_Login_Security_Monitoring_System
         }
         public int CompareTo(LoginAttempts other)
         {
+            if (other == null) return 1;
             return string.Compare(this.Username, other.Username, StringComparison.OrdinalIgnoreCase);
         }
     }
@@ -43,8 +44,8 @@ namespace Assignment_Login_Security_Monitoring_System
             List<LoginAttempts> results = new List<LoginAttempts>();
             foreach (var attempt in loginAttempts)
             {
-                bool matchUsername = string.IsNullOrEmpty(username) || attempt.Username.Equals(username, StringComparison.OrdinalIgnoreCase);
-                bool matchIPAddress = string.IsNullOrEmpty(ipAddress) || attempt.IPAddress.Equals(ipAddress, StringComparison.OrdinalIgnoreCase);
+                bool matchUsername = string.IsNullOrEmpty(username) || string.Equals(attempt.Username, username, StringComparison.OrdinalIgnoreCase);
+                bool matchIPAddress = string.IsNullOrEmpty(ipAddress) || string.Equals(attempt.IPAddress, ipAddress, StringComparison.OrdinalIgnoreCase);
                 if ((!string.IsNullOrEmpty(username) || !string.IsNullOrEmpty(ipAddress)) && matchUsername && matchIPAddress)
                 {
                     results.Add(attempt);
