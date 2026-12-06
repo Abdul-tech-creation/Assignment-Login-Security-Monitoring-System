@@ -22,6 +22,7 @@ namespace Assignment_Login_Security_Monitoring_System
                 
                 Console.Write("Enter the file path for the login data (i.e. D:\\Documents\\Assignment\\loginData.txt ): ");
                 filePath = Console.ReadLine();
+                filePath = filePath?.Trim().Trim('"');
                 string extension = Path.GetExtension(filePath);
                 if (!extension.Equals (".json", StringComparison.OrdinalIgnoreCase) && !extension.Equals (".txt", StringComparison.OrdinalIgnoreCase))
                 {
@@ -44,7 +45,7 @@ namespace Assignment_Login_Security_Monitoring_System
                 }
                 Console.WriteLine();
                 Console.WriteLine("\nIs this the correct login data? (y/n)\n");
-            if (Console.ReadLine().ToLower() == "y")
+            if (Console.ReadLine()?.Trim().ToLower() == "y")
             {
                     Logger.GetInstance().Log("Login data confirmed.");
                     Console.WriteLine();
@@ -69,6 +70,7 @@ namespace Assignment_Login_Security_Monitoring_System
             catch (FormatException)
             {
                 Logger.GetInstance().Log("Exception detected, wrong format type");
+                Console.WriteLine("Invalid file format. Please check the file and try again.");
                 Console.WriteLine();
                 return new List<LoginAttempts>();
 
