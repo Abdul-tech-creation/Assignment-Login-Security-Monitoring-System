@@ -63,14 +63,14 @@ namespace Assignment_Login_Security_Monitoring_System
                 Logger.GetInstance().Log("Exception detected, File not found.");
                 Console.WriteLine("Check the file path and try again.");
                 Console.WriteLine();
-                return null;
+                return new List<LoginAttempts>();
 
             }
             catch (FormatException)
             {
                 Logger.GetInstance().Log("Exception detected, wrong format type");
                 Console.WriteLine();
-                return null;
+                return new List<LoginAttempts>();
 
             }
             catch (ArgumentException)
@@ -78,21 +78,21 @@ namespace Assignment_Login_Security_Monitoring_System
                 Logger.GetInstance().Log("Exception detected, You haven't entered anything");
                 Console.WriteLine("Check the file path and try again.");
                 Console.WriteLine();
-                return null;
+                return new List<LoginAttempts>();
             }
             catch(JsonException)
             {
                 Logger.GetInstance().Log("Exception detected, Json file is not formatted correctly.");
                 Console.WriteLine("Check the file path and try again.");
                 Console.WriteLine();
-                return null;
+                return new List<LoginAttempts>();
             }
             catch (Exception ex)
             {
                 Logger.GetInstance().Log($"Exception detected: {ex.Message}");
                 Console.WriteLine("An unexpected error occurred. Please check the file path and try again.");
                 Console.WriteLine();
-                return null;
+                return new List<LoginAttempts>();
             }
         }
     }
