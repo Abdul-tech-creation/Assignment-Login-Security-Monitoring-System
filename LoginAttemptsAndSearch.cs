@@ -71,9 +71,9 @@ namespace Assignment_Login_Security_Monitoring_System
                 return;
             }
             Console.Write("Enter Username (Press enter to skip): ");
-            string username = Console.ReadLine();
+            string username = Console.ReadLine()?.Trim();
             Console.Write("Enter IP Address (Press enter to skip): ");
-            string ipAddress = Console.ReadLine();
+            string ipAddress = Console.ReadLine()?.Trim();
             Console.WriteLine();
 
 

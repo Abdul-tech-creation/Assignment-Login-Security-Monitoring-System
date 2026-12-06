@@ -13,7 +13,7 @@ namespace Assignment_Login_Security_Monitoring_System
         public void userInput()
         {
             Console.WriteLine("Enter your choice (1-6): ");
-            string userChoice = Console.ReadLine();
+            string userChoice = Console.ReadLine()?.Trim();
             Console.WriteLine();
             try {
                 switch (userChoice)
