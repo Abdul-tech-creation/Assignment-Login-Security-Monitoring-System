@@ -51,8 +51,9 @@ namespace Assignment_Login_Security_Monitoring_System
             List<string> results = new List<string>();
             foreach (var command in securityCommands)
             {
-                results.AddRange(command.Evaluate(loginAttempts));
-                Logger.GetInstance().Log($"Executed {command.GetType().Name} and found {results.Count} issues.");
+                var commandResults = command.Evaluate(loginAttempts);
+                results.AddRange(commandResults);
+                Logger.GetInstance().Log($"Executed {command.GetType().Name} and found {commandResults.Count} issues.");
             }
             return results;
         }
@@ -63,17 +64,17 @@ namespace Assignment_Login_Security_Monitoring_System
         public List<string> Evaluate(List<LoginAttempts> loginAttempts)
         {
             List<string> findings = new List<string>();
-            Dictionary<string,int> IPaddress = new Dictionary<string, int>();
+            Dictionary<string,HashSet<string>> IPaddress = new Dictionary<string, HashSet<string>>();
             foreach (var attempts in loginAttempts)
             {
                 if (!IPaddress.ContainsKey(attempts.IPAddress))
-                    IPaddress[attempts.IPAddress] = 0;
-                IPaddress[attempts.IPAddress]++;
+                    IPaddress[attempts.IPAddress] = new HashSet<string>();
+                IPaddress[attempts.IPAddress].Add(attempts.Username);
             }
             foreach (var entry in IPaddress)
             {
-                if (entry.Value > 10)
-                    findings.Add($"IP address {entry.Key} has been used {entry.Value} times (more than 10 times, this is suspicious).");
+                if (entry.Value.Count >= 3)
+                    findings.Add($"IP address {entry.Key} has been used by {entry.Value.Count} different users (more than 3 users, this is suspicious).");
             }
             return findings;
         }
