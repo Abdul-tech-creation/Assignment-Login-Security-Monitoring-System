@@ -32,8 +32,9 @@ namespace Assignment_Login_Security_Monitoring_System
                     try
                     {
                         string jsonReport = JsonSerializer.Serialize(findings, new JsonSerializerOptions { WriteIndented = true });
+                        string filePath = Path.GetFullPath("SecurityReport.json");
                         File.WriteAllText("SecurityReport.json", jsonReport);
-                        Console.WriteLine("Report exported to SecurityReport.json");
+                        Console.WriteLine($"Report exported to SecurityReport.json at: {filePath}");
                         Logger.GetInstance().Log("Exported security report to SecurityReport.json");
 
                     }
