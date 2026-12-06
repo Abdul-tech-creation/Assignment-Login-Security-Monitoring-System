@@ -12,8 +12,9 @@ namespace Assignment_Login_Security_Monitoring_System
         private List<LoginAttempts> loginAttempts = new List<LoginAttempts>();
         public void userInput()
         {
-            Console.WriteLine("Enter your choice (1-6):");
+            Console.WriteLine("Enter your choice (1-6): ");
             string userChoice = Console.ReadLine();
+            Console.WriteLine();
             try {
                 switch (userChoice)
                 {
@@ -38,7 +39,7 @@ namespace Assignment_Login_Security_Monitoring_System
                           viewSecurityReports.DisplayReport(securityFindings);
                           break;
                     case "6":
-                        Console.WriteLine("Exiting the program...");
+                        Console.WriteLine("Exiting the program");
                         Environment.Exit(0);
                         break;
                     default:
@@ -51,9 +52,6 @@ namespace Assignment_Login_Security_Monitoring_System
                 Console.Clear();
                 Console.WriteLine("Exception detected, wrong format type");
                 Console.WriteLine();
-                Menu menu = new Menu();
-                menu.DisplayFullMenu();
-                menu.userInput();
             }
         }
 
@@ -66,16 +64,16 @@ namespace Assignment_Login_Security_Monitoring_System
         
         public void DisplayFullMenu()
         {
-            Console.WriteLine("\n");
+            Console.WriteLine();
             Console.WriteLine("Choose one of the options:");
-            Console.WriteLine("\n");
+            Console.WriteLine();
             Console.WriteLine("1. Load Login Data");
             Console.WriteLine("2. Analyse Login activity");
             Console.WriteLine("3. Search Login Attempts");
             Console.WriteLine("4. Sort data");
             Console.WriteLine("5. View Security Reports");
             Console.WriteLine("6. Exit");
-            Console.WriteLine("\n");
+            Console.WriteLine();
         }
 
     }
