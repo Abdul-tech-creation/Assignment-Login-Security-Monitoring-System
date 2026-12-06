@@ -43,7 +43,9 @@ namespace Assignment_Login_Security_Monitoring_System
             List<LoginAttempts> results = new List<LoginAttempts>();
             foreach (var attempt in loginAttempts)
             {
-                if (attempt.Username == username || attempt.IPAddress == ipAddress)
+                bool matchUsername = string.IsNullOrEmpty(username) || attempt.Username.Equals(username, StringComparison.OrdinalIgnoreCase);
+                bool matchIPAddress = string.IsNullOrEmpty(ipAddress) || attempt.IPAddress.Equals(ipAddress, StringComparison.OrdinalIgnoreCase);
+                if ((!string.IsNullOrEmpty(username) || !string.IsNullOrEmpty(ipAddress)) && matchUsername && matchIPAddress)
                 {
                     results.Add(attempt);
                 }
