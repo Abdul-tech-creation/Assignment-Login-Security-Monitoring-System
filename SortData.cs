@@ -24,14 +24,16 @@ namespace Assignment_Login_Security_Monitoring_System
                     }
                 }
             }
-            Logger.GetInstance().Log("Sorted by username");
             return sorted;
         }
         public void ExecuteSortByUsername(List<LoginAttempts> loginAttempts)
         {
             List<LoginAttempts> sorted = SortByUsername(loginAttempts);
+            Console.WriteLine();
             if (sorted.Count > 0)
             {
+                Logger.GetInstance().Log("Sorted by username");
+                Console.WriteLine();
                 foreach (var attempt in sorted)
                 {
                     Console.WriteLine(attempt.GetDetails());
