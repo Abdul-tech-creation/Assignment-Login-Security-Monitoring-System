@@ -24,8 +24,9 @@ namespace Assignment_Login_Security_Monitoring_System
                 {
                     Console.WriteLine(finding);
                 }
+                Console.WriteLine();
                 Logger.GetInstance().Log("Displayed security report with " + findings.Count + " findings.");
-                Console.WriteLine("\nExport report to JSON (y/n)?");
+                Console.Write("\n Do you want to export the report to JSON (y/n)?");
                 string exportChoice = Console.ReadLine();
                 if (exportChoice.ToLower() == "y")
                 {
