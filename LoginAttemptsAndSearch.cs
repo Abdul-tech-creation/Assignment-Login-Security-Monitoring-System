@@ -65,6 +65,11 @@ namespace Assignment_Login_Security_Monitoring_System
 
         public void ExecuteSearch(IEnumerable<LoginAttempts> loginAttempts)
         {
+            if (loginAttempts == null || !loginAttempts.Any())
+            {
+                Console.WriteLine("No login data available for search. Please first load the data.");
+                return;
+            }
             Console.Write("Enter Username (Press enter to skip): ");
             string username = Console.ReadLine();
             Console.Write("Enter IP Address (Press enter to skip): ");
