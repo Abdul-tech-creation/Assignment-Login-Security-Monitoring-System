@@ -15,7 +15,7 @@ namespace Assignment_Login_Security_Monitoring_System
     {
         public List<string> ExecuteAnalysis(List<LoginAttempts> loginAttempts)
         {
-            if (loginAttempts.Count == 0)
+            if (loginAttempts == null || loginAttempts.Count == 0)
             {
                 Console.WriteLine("No login data available for analysis. Please first load the data.");
                 return new List<String>();
