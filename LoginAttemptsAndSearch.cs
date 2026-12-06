@@ -27,7 +27,7 @@ namespace Assignment_Login_Security_Monitoring_System
         public bool Status { get; set; }
         public override string GetDetails()
         {
-            return ($"Date: {Date}, Time: {Time}, IP Address: {IPAddress},Username: {Username}, Status: {Status}");
+            return ($"Date: {Date}, Time: {Time}, IP Address: {IPAddress}, Username: {Username}, Status: {Status}");
         }
         public int CompareTo(LoginAttempts other)
         {
@@ -53,11 +53,11 @@ namespace Assignment_Login_Security_Monitoring_System
 
             if (results.Count > 0)
             {
-                Logger.GetInstance().Log($"Search Results for username: {username} or IP address: {ipAddress} found {results.Count} matching records.");
+                Logger.GetInstance().Log($"Search Results for username: {username} and IP address: {ipAddress} found {results.Count} matching records.");
             }
             else
             {
-                Logger.GetInstance().Log($"Search Results for username: {username} or IP address: {ipAddress} found no matching records.");
+                Logger.GetInstance().Log($"Search Results for username: {username} and IP address: {ipAddress} found no matching records.");
             }
 
             return results;
@@ -67,11 +67,13 @@ namespace Assignment_Login_Security_Monitoring_System
         {
             Console.Write("Enter Username (Press enter to skip): ");
             string username = Console.ReadLine();
-            Console.Write("Enter IP Address(Press enter to skip): ");
+            Console.Write("Enter IP Address (Press enter to skip): ");
             string ipAddress = Console.ReadLine();
+            Console.WriteLine();
 
 
             List<LoginAttempts> results = SearchByUsername(loginAttempts, username, ipAddress);
+            Console.WriteLine();
             if (results.Count > 0)
             {
                 foreach (var attempt in results)
