@@ -19,16 +19,16 @@ namespace Assignment_Login_Security_Monitoring_System
         /// </summary>
         /// <returns></returns>
         public List<LoginAttempts> LoadingLoginData()
-        
+
         {
             try
             {
-                
+
                 Console.Write("Enter the file path for the login data (i.e. D:\\Documents\\Assignment\\loginData.txt ): ");
                 filePath = Console.ReadLine();
                 filePath = filePath?.Trim().Trim('"');
                 string extension = Path.GetExtension(filePath);
-                if (!extension.Equals (".json", StringComparison.OrdinalIgnoreCase) && !extension.Equals (".txt", StringComparison.OrdinalIgnoreCase))
+                if (!extension.Equals(".json", StringComparison.OrdinalIgnoreCase) && !extension.Equals(".txt", StringComparison.OrdinalIgnoreCase))
                 {
                     throw new FormatException("Invalid file format. Please provide a .json or .txt file.");
                 }
@@ -45,27 +45,51 @@ namespace Assignment_Login_Security_Monitoring_System
                     Console.WriteLine();
                     return new List<LoginAttempts>();
                 }
-
-
+                List<LoginAttempts> validData = new List<LoginAttempts>();
+                int skippedCount = 0;
                 foreach (var item in parsedData)
+                {
+                    if (item == null || string.IsNullOrWhiteSpace(item.Date) || string.IsNullOrWhiteSpace(item.Username) || string.IsNullOrWhiteSpace(item.IPAddress) || string.IsNullOrWhiteSpace(item.Time))
+                    {
+                        skippedCount++;
+                        continue;
+                    }
+                    validData.Add(item);
+                }
+
+                if (skippedCount > 0)
+                {
+                    Logger.GetInstance().Log($"Skipped {skippedCount} invalid login attempts because of missing fields.");
+                    Console.WriteLine($"Skipped {skippedCount} invalid login attempts because of missing fields.");
+                }
+                if (validData.Count == 0)
+                {
+                    Logger.GetInstance().Log("No valid login data found in the file.");
+                    Console.WriteLine("No valid login data found in file. Check the file and try again.");
+                    Console.WriteLine();
+                    return new List<LoginAttempts>();
+                }
+
+
+                foreach (var item in validData)
                 {
                     Console.WriteLine(item.GetDetails());
                 }
                 Console.WriteLine();
                 Console.WriteLine("\nIs this the correct login data? (y/n)\n");
-            if (Console.ReadLine()?.Trim().ToLower() == "y")
-            {
+                if (Console.ReadLine()?.Trim().ToLower() == "y")
+                {
                     Logger.GetInstance().Log("Login data confirmed.");
                     Console.WriteLine();
-                    return parsedData;
+                    return validData;
 
                 }
-            else 
-            {
+                else
+                {
                     Logger.GetInstance().Log("Login data invalid. Check the file path and try again.");
-            }
+                }
 
-            return new List<LoginAttempts>();
+                return new List<LoginAttempts>();
             }
             catch (FileNotFoundException)
             {
@@ -90,7 +114,7 @@ namespace Assignment_Login_Security_Monitoring_System
                 Console.WriteLine();
                 return new List<LoginAttempts>();
             }
-            catch(JsonException)
+            catch (JsonException)
             {
                 Logger.GetInstance().Log("Exception detected, Json file is not formatted correctly.");
                 Console.WriteLine("Check the file path and try again.");
