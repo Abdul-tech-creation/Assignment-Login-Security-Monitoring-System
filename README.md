@@ -1,7 +1,7 @@
 Login Security Monitoring System:
  This is a c# application which loads login data in the format: Date, Time, IPAddress, Username, Status. 
  
-For example (colored text): 
+For example: 
 ```json
 [
 {"Date": "2026-12-04",
