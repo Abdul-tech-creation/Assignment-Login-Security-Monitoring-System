@@ -5,7 +5,7 @@ namespace Assignment_Login_Security_Monitoring_System
 {
 
     /// <summary>
-    /// implements single design pattern to log messages to a file named log.txt and to the console, with timestamp
+    /// implements singleton pattern to log messages to a file named logs.txt and to the console, with timestamp
     /// </summary>
     public class Logger
     {
