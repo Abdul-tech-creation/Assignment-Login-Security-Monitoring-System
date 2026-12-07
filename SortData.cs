@@ -40,7 +40,7 @@ namespace Assignment_Login_Security_Monitoring_System
         /// Tells the user to choose from the list of sorting options then calls the method to sort the data depending on chosen option.
         /// </summary>
         /// <param name="loginAttempts"></param>
-        public void ExecuteSortByUsername(List<LoginAttempts> loginAttempts)
+        public void ExecuteSort(List<LoginAttempts> loginAttempts)
         {
             if (loginAttempts == null || loginAttempts.Count == 0)
             {
@@ -164,17 +164,17 @@ namespace Assignment_Login_Security_Monitoring_System
                 return new List<LoginAttempts>();
             }
 
-            Dictionary<string, int> ipAttemptsCount = new Dictionary<string, int>();
+            Dictionary<string, int> userFailedAttemptsCount = new Dictionary<string, int>();
             foreach (var attempt in loginAttempts)
             {
                 if (string.IsNullOrWhiteSpace(attempt.Username))
                     continue;
                 if (!attempt.Status)
                 {
-                    if (ipAttemptsCount.ContainsKey(attempt.Username))
-                        ipAttemptsCount[attempt.Username]++;
+                    if (userFailedAttemptsCount.ContainsKey(attempt.Username))
+                        userFailedAttemptsCount[attempt.Username]++;
                     else
-                        ipAttemptsCount[attempt.Username] = 1;
+                        userFailedAttemptsCount[attempt.Username] = 1;
                 }
             }
             List<LoginAttempts> sorted = new List<LoginAttempts>(loginAttempts);
@@ -182,8 +182,8 @@ namespace Assignment_Login_Security_Monitoring_System
             {
                 for (int j = 0; j < sorted.Count - i - 1; j++)
                 {
-                    ipAttemptsCount.TryGetValue(sorted[j].Username ?? "", out int count1);
-                    ipAttemptsCount.TryGetValue(sorted[j + 1].Username ?? "", out int count2);
+                    userFailedAttemptsCount.TryGetValue(sorted[j].Username ?? "", out int count1);
+                    userFailedAttemptsCount.TryGetValue(sorted[j + 1].Username ?? "", out int count2);
                     if (count1 < count2)
 
                     {

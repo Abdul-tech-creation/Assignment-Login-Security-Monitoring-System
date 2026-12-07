@@ -17,7 +17,7 @@ namespace Assignment_Login_Security_Monitoring_System
                 Console.Clear();
                 menu.DisplayPartOfMenu();
                 menu.DisplayFullMenu();
-                menu.userInput();
+                menu.HandleUserInput();
                 Console.WriteLine("\nPress Enter to return to the menu...");
                 Console.ReadLine();
 

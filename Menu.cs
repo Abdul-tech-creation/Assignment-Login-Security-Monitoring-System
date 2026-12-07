@@ -13,7 +13,7 @@ namespace Assignment_Login_Security_Monitoring_System
         /// <summary>
         /// Contains the loop for the menu and has string with user choice, calls which ever method is needed depending on user input. Contains try catch for exceptions.
         /// </summary>
-        public void userInput()
+        public void HandleUserInput()
         {
             Console.WriteLine("Enter your choice (1-6): ");
             string userChoice = Console.ReadLine()?.Trim();
@@ -36,7 +36,7 @@ namespace Assignment_Login_Security_Monitoring_System
                           break;
                     case "4":
                           SortData sortData = new SortData();
-                          sortData.ExecuteSortByUsername(loginAttempts);
+                          sortData.ExecuteSort(loginAttempts);
                           break;
                     case "5":
                           ViewSecurityReports viewSecurityReports = new ViewSecurityReports();
