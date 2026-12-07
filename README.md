@@ -1,5 +1,7 @@
 Login Security Monitoring System:
- This is a c# application which loads login data in the format: Date, Time, IPAddress, Username, Status. 
+ This is a c# application which loads login data, analyzes for suspicious activity, enables to search inside the login data for specific usernames or ip addresses, sort the data in various methods, view a suspicious activity report and save it.
+ 
+ The login data is in the format: Date, Time, IPAddress, Username, Status. 
  
 For example: 
 ```json
