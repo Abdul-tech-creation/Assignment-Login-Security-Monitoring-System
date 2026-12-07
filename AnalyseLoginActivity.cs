@@ -59,7 +59,7 @@ namespace Assignment_Login_Security_Monitoring_System
                 new FailedLoginAttemptsCommand(),
                 new SuccessfulAfterFailedAttemptCommand(),
                 new MultipleIPAddressesFromSameUsernameCommand(),
-                new HighFailedAttemptsCommand()
+                new HighIPAttemptsCommand()
             };
         }
         /// <summary>
@@ -111,7 +111,7 @@ namespace Assignment_Login_Security_Monitoring_System
     /// <summary>
     /// security command that flags IP addresses with more than 10 login attempts
     /// </summary>
-public class HighFailedAttemptsCommand : ISecurityCommand
+public class HighIPAttemptsCommand : ISecurityCommand
     {
         /// <summary>
         /// Counts login attempts per IP address and flags those with more than 10 attempts
