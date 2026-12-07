@@ -1,13 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.IO;
 using System.Text.Json;
-using System.Security.Cryptography.X509Certificates;
-using System.Runtime.InteropServices;
-using System.Runtime.ExceptionServices;
 
 namespace Assignment_Login_Security_Monitoring_System
 {
@@ -39,7 +33,11 @@ namespace Assignment_Login_Security_Monitoring_System
                     throw new FormatException("Invalid file format. Please provide a .json or .txt file.");
                 }
                 Console.WriteLine();
-                List<LoginAttempts> parsedData = JsonSerializer.Deserialize<List<LoginAttempts>>(File.ReadAllText(filePath));
+                JsonSerializerOptions options = new JsonSerializerOptions
+                {
+                    PropertyNameCaseInsensitive = true
+                };
+                List<LoginAttempts> parsedData = JsonSerializer.Deserialize<List<LoginAttempts>>(File.ReadAllText(filePath), options);
                 if (parsedData == null || parsedData.Count == 0)
                 {
                     Logger.GetInstance().Log("No login data found in the file.");
