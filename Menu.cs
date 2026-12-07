@@ -57,6 +57,12 @@ namespace Assignment_Login_Security_Monitoring_System
                 Console.WriteLine("Exception detected, wrong format type");
                 Console.WriteLine();
             }
+            catch (Exception ex)
+            {
+                Console.Clear();
+                Console.WriteLine("An error occurred: " + ex.Message);
+                Console.WriteLine();
+            }
         }
         /// <summary>
         /// Displays the menu ui
