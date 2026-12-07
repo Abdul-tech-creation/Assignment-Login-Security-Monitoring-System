@@ -177,9 +177,11 @@ public class HighFailedAttemptsCommand : ISecurityCommand
         /// <returns></returns>
         public List<string> Evaluate(List<LoginAttempts> loginAttempts)
         {
+            SortData sorter = new SortData();
+            List<LoginAttempts> sortedAttempts = sorter.SortByDateTime(loginAttempts);
             List<string> findings = new List<string>();
             Dictionary<string, int> consecutiveFails = new Dictionary<string, int>();
-            foreach (var attempt in loginAttempts)
+            foreach (var attempt in sortedAttempts)
             {
                 if (!attempt.Status)
                 {
