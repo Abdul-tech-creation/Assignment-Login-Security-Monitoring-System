@@ -27,6 +27,10 @@ namespace Assignment_Login_Security_Monitoring_System
                 Console.Write("Enter the file path for the login data (i.e. D:\\Documents\\Assignment\\loginData.txt ): ");
                 filePath = Console.ReadLine();
                 filePath = filePath?.Trim().Trim('"');
+                if (string.IsNullOrWhiteSpace(filePath))
+                {
+                    throw new ArgumentException("File path can't be empty.");
+                }
                 string extension = Path.GetExtension(filePath);
                 if (!extension.Equals(".json", StringComparison.OrdinalIgnoreCase) && !extension.Equals(".txt", StringComparison.OrdinalIgnoreCase))
                 {
@@ -49,8 +53,9 @@ namespace Assignment_Login_Security_Monitoring_System
                 int skippedCount = 0;
                 foreach (var item in parsedData)
                 {
-                    if (item == null || string.IsNullOrWhiteSpace(item.Date) || string.IsNullOrWhiteSpace(item.Username) || string.IsNullOrWhiteSpace(item.IPAddress) || string.IsNullOrWhiteSpace(item.Time))
+                    if (item == null || string.IsNullOrWhiteSpace(item.Date) || string.IsNullOrWhiteSpace(item.Username) || string.IsNullOrWhiteSpace(item.IPAddress) || string.IsNullOrWhiteSpace(item.Time)|| !DateTime.TryParse(item.Date, out _) || !DateTime.TryParse(item.Time, out _))
                     {
+                        
                         skippedCount++;
                         continue;
                     }
@@ -59,8 +64,8 @@ namespace Assignment_Login_Security_Monitoring_System
 
                 if (skippedCount > 0)
                 {
-                    Logger.GetInstance().Log($"Skipped {skippedCount} invalid login attempts because of missing fields.");
-                    Console.WriteLine($"Skipped {skippedCount} invalid login attempts because of missing fields.");
+                    Logger.GetInstance().Log($"Skipped {skippedCount} invalid login attempts because of missing or invalid fields.");
+                    Console.WriteLine($"Skipped {skippedCount} invalid login attempts because of missing or invalid fields.");
                 }
                 if (validData.Count == 0)
                 {
@@ -69,7 +74,6 @@ namespace Assignment_Login_Security_Monitoring_System
                     Console.WriteLine();
                     return new List<LoginAttempts>();
                 }
-
 
                 foreach (var item in validData)
                 {
